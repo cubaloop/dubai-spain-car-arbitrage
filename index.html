@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbitraje Automotriz Dubái → España | Análisis de Márgenes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --surface: #FFFDF8;
+      --surface-alt: #EFE8DA;
+      --ink: #14201B;
+      --ink-muted: #4A5A52;
+      --accent: #7A5A1E;
+      --accent-soft: rgba(122, 90, 30, 0.12);
+      --border: rgba(20, 32, 27, 0.12);
+      --green: #0F766E;
+      --green-bg: rgba(15, 118, 110, 0.12);
+      --amber: #B45309;
+      --amber-bg: rgba(180, 83, 9, 0.12);
+      --red: #B91C1C;
+      --red-bg: rgba(185, 28, 28, 0.12);
+      --shadow: 0 12px 32px rgba(20, 32, 27, 0.06);
+      --radius: 24px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09100D;
+      --surface: #121D18;
+      --surface-alt: #182721;
+      --ink: #F2EDE0;
+      --ink-muted: #A3B3AC;
+      --accent: #D9B76F;
+      --accent-soft: rgba(217, 183, 111, 0.14);
+      --border: rgba(242, 237, 224, 0.12);
+      --green: #34D399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --red: #F87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Minimalist Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFDF8;
+      display: grid;
+      place-items: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-text {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .wa-btn {
+      background: #25D366;
+      border-color: #25D366;
+      color: #ffffff;
+    }
+
+    /* Drawer Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 90;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100dvh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-link {
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      background: var(--surface-alt);
+      transition: background 0.15s ease;
+    }
+    .drawer-link:hover { background: var(--accent-soft); }
+    .drawer-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    /* Live Controls Bar */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .control-box {
+      background: var(--surface-alt);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .control-box label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .control-box input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: inherit;
+      width: 100%;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #FFFDF8;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0 16px;
+    }
+    .section-head h2 {
+      font-size: 1.55rem;
+    }
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Car Cards Grid */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+    }
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .car-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .car-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .verdict-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .badge-top { background: rgba(15, 118, 110, 0.92); color: #fff; }
+    .badge-warn { background: rgba(180, 83, 9, 0.92); color: #fff; }
+    .badge-low { background: rgba(185, 28, 28, 0.9); color: #fff; }
+
+    .km-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(9, 16, 13, 0.78);
+      color: #F2EDE0;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .car-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .car-title {
+      font-size: 1.28rem;
+      line-height: 1.2;
+    }
+    .car-subtitle {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Inline Simulator Inputs */
+    .sim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sim-field {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .sim-field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .sim-field input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    /* Numbers Breakdown */
+    .breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+    }
+    .b-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .b-row span:first-child { color: var(--ink-muted); }
+    .b-row strong { font-weight: 700; }
+    .b-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    /* Profit Box */
+    .profit-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .profit-pos { background: var(--green-bg); color: var(--green); }
+    .profit-mid { background: var(--amber-bg); color: var(--amber); }
+    .profit-neg { background: var(--red-bg); color: var(--red); }
+    .profit-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .profit-amount {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .profit-roi {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      color: inherit;
+    }
+    [data-theme="dark"] .profit-roi { background: rgba(0, 0, 0, 0.3); }
+
+    /* Collapsible Details (Skylink Standard) */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.1rem; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    .details-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .details-content ul { padding-left: 18px; }
+    .details-content li { margin-bottom: 4px; }
+
+    /* Summary Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pos-text { color: var(--green); font-weight: 800; }
+    .warn-text { color: var(--amber); font-weight: 800; }
+    .neg-text { color: var(--red); font-weight: 800; }
+
+    /* Action Checklist */
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .check-item {
+      background: var(--surface-alt);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+    .check-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .check-item span { color: var(--ink-muted); }
+
+    /* Footer */
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 42px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .footer-sig {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .cars-grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimalist Header (Brand + WhatsApp Icon-Only + Hamburger) -->
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">DXB</div>
+        <div>
+          <span class="brand-text">Arbitraje Dubái → España</span>
+          <span class="brand-sub">Showroom Adel • Análisis Real</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="https://wa.me/971504749223" target="_blank" rel="noopener" class="icon-btn wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.91 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+        </a>
+        <button id="menuOpenBtn" class="icon-btn" aria-label="Menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-head">
+      <strong class="display-font">Menú Rápido</strong>
+      <button id="menuCloseBtn" class="icon-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#simulador" class="drawer-link" onclick="closeDrawer()">⚙️ Parámetros Globales</a>
+      <a href="#vehiculos" class="drawer-link" onclick="closeDrawer()">🚗 Los 4 Vehículos</a>
+      <a href="#comparativa" class="drawer-link" onclick="closeDrawer()">📊 Tabla Comparativa</a>
+      <a href="#checklist" class="drawer-link" onclick="closeDrawer()">✅ Checklist Sábado (Adel)</a>
+    </nav>
+    <button id="themeToggleBtn" class="drawer-btn">🌙 Cambiar a Modo Oscuro</button>
+    <button onclick="window.print()" class="drawer-btn">🖨️ Imprimir / Guardar PDF</button>
+  </aside>
+
+  <main id="top">
+    <!-- Hero + Global Controls -->
+    <section id="simulador" class="hero">
+      <div class="eyebrow">📍 Dubái (Adel) → España • Datos de Mercado Actualizados</div>
+      <h1>Comparativa de Márgenes: Compra en Dubái vs Venta en España</h1>
+      <p class="hero-sub">
+        Todos los cálculos incluyen el <strong>gasto fijo de €6,500 por operación</strong> (transporte + logística hasta entrega en España). Edita cualquier precio en vivo para simular tu negociación del sábado.
+      </p>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="fxRate">Tipo de Cambio (1 USD → EUR)</label>
+          <input id="fxRate" type="number" step="0.01" value="0.92" />
+        </div>
+        <div class="control-box">
+          <label for="logisticsCost">Gasto Logística Fijo (€ / coche)</label>
+          <input id="logisticsCost" type="number" step="100" value="6500" />
+        </div>
+        <div class="control-box">
+          <label>Estrategia de Venta en España</label>
+          <div class="mode-switch">
+            <button id="modeFast" class="mode-btn active" type="button">⚡ Venta Rápida</button>
+            <button id="modeMarket" class="mode-btn" type="button">📈 Precio Mercado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top KPIs -->
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Mejor ROI %</div>
+        <div class="kpi-value" id="kpiBestRoi">—</div>
+        <div class="kpi-note" id="kpiBestRoiSub">Chevrolet Tahoe LS 2024</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mayor Beneficio Neto (€)</div>
+        <div class="kpi-value" id="kpiBestProfit">—</div>
+        <div class="kpi-note" id="kpiBestProfitSub">Por unidad entregada</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ticket de Entrada Más Bajo</div>
+        <div class="kpi-value" id="kpiLowestEntry">—</div>
+        <div class="kpi-note">Compra + €6,500 logística</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cita Showroom Dubái</div>
+        <div class="kpi-value">Sábado</div>
+        <div class="kpi-note">11:00 AM – 9:00 PM (Adel)</div>
+      </div>
+    </section>
+
+    <!-- 4 Vehicle Cards -->
+    <section id="vehiculos">
+      <div class="section-head">
+        <div>
+          <h2>Los 4 Coches de la Oferta de Adel</h2>
+          <p>Ordenados por atractivo financiero. Puedes ajustar el precio de compra ($) o venta (€) en cada tarjeta.</p>
+        </div>
+      </div>
+
+      <div id="carsGrid" class="cars-grid"></div>
+    </section>
+
+    <!-- Summary Comparison Table -->
+    <section id="comparativa">
+      <div class="section-head">
+        <div>
+          <h2>Tabla Comparativa Rápida</h2>
+          <p>Resumen de márgenes netos ya descontando los €6,500 de logística por coche.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vehículo</th>
+              <th class="num">Oferta Dubái ($)</th>
+              <th class="num">Rango Dubái ($)</th>
+              <th class="num">Coste España (€)</th>
+              <th class="num">Venta España (€)</th>
+              <th class="num">Margen Neto (€)</th>
+              <th class="num">ROI %</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Action Checklist for Saturday -->
+    <section id="checklist" class="checklist-card">
+      <h2 class="display-font">Checklist para tu Visita del Sábado con Adel</h2>
+      <div class="checklist-grid">
+        <div class="check-item">
+          <strong>1. Prioridad #1: Tahoe LS 2024 ($38,500)</strong>
+          <span>Está en el suelo de Dubizzle ($38.1k–$40.3k). Confirmar km exactos y si es GCC Spec.</span>
+        </div>
+        <div class="check-item">
+          <strong>2. Prioridad #2: Land Cruiser 2023 GXR ($64,000)</strong>
+          <span>El LC300 NO se vende oficial en España. Confirmar motor (3.5 Twin-Turbo vs 4.0 V6) y GCC Spec.</span>
+        </div>
+        <div class="check-item">
+          <strong>3. Escalade ESV 2026 ($179,000)</strong>
+          <span>Preguntar acabado exacto. En DubiCars el Sport arranca en $135k–$150k; solo vale $179k si es Sport Platinum o V-Series.</span>
+        </div>
+        <div class="check-item">
+          <strong>4. Challenger 2010 SRT8 (2,500 km)</strong>
+          <span>Pedir precio. Solo compensa si baja de $28,000; por encima de $35k el margen en España es muy estrecho.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Fuentes consultadas: Coches.net, AutoScout24.es, DubiCars y Dubizzle (mercado actual).</div>
+    <div class="footer-sig">Developed by Tecnoemprende</div>
+  </footer>
+
+  <script>
+    const VEHICLES = [
+      {
+        id: 'tahoe-2024',
+        name: 'Chevrolet Tahoe LS 2024',
+        subtitle: 'V8 5.3L • Disponible en Showroom',
+        km: '2024 (Confirmar km)',
+        image: 'assets/chevrolet-tahoe-2024.jpg',
+        verdict: '🚀 MEJOR ROI %',
+        verdictClass: 'badge-top',
+        dubaiPriceUsd: 38500,
+        dubaiRangeText: '$38,100 – $40,300 (Dubizzle / DubiCars)',
+        spainRangeText: '€62,000 – €85,000 UE | €75,000 – €95,000+ España',
+        spainFastEur: 59000,
+        spainMarketEur: 68000,
+        notes: [
+          'Adel pide $38,500: está en el precio mínimo real del mercado de Dubái (AED 140k–148k).',
+          'No se vende oficialmente en España; los importadores venden unidades 2023–2024 desde €62,800 en Alemania y €75k–€137k en España.',
+          'Ticket de entrada bajo (~€41,920 puesto en España) con salida rápida por debajo de €60,000.'
+        ]
+      },
+      {
+        id: 'lc300-2023',
+        name: 'Toyota Land Cruiser 2023 GXR',
+        subtitle: 'Serie LC300 • 33,000 km',
+        km: '33,000 km',
+        image: 'assets/land-cruiser-2023.jpg',
+        verdict: '🔥 OPORTUNIDAD TOP',
+        verdictClass: 'badge-top',
+        dubaiPriceUsd: 64000,
+        dubaiRangeText: '$57,200 – $72,150 (DubiCars / Dubizzle)',
+        spainRangeText: '€90,000 – €120,000 (Importación LC300 en UE/ES)',
+        spainFastEur: 85000,
+        spainMarketEur: 100000,
+        notes: [
+          '¡OJO CLAVE! En España Toyota solo vende el Land Cruiser Prado/250 (€51k–€69k). El LC300 de Dubái NO se comercializa oficialmente en la UE.',
+          'En AutoScout24 Europa, los LC300 2022–2023 importados cotizan entre €90,000 y €120,000.',
+          'Con 33,000 km, los $64,000 de Adel son un precio muy competitivo en Dubái (AED 235k).'
+        ]
+      },
+      {
+        id: 'escalade-2026',
+        name: 'Cadillac Escalade ESV 2026',
+        subtitle: 'Brand New (0 km) • Carrocería Extendida',
+        km: '0 km (Nuevo)',
+        image: 'assets/cadillac-escalade-2026.jpg',
+        verdict: '⚠️ NEGOCIAR ACABADO',
+        verdictClass: 'badge-warn',
+        dubaiPriceUsd: 179000,
+        dubaiRangeText: '$135,000 – $150,000 (Sport) | $155k – $201k (Platinum/V)',
+        spainRangeText: '€170,000 – €247,900 (ESV) | €296,000+ (V-Series)',
+        spainFastEur: 195000,
+        spainMarketEur: 215000,
+        notes: [
+          'En España (AutoScout24 / Coches.net), los Escalade 2025–2026 se mueven entre €170k y €248k (hasta €304k en versión V).',
+          'Atención en Dubái: en DubiCars hay Escalade ESV 2026 nuevos desde $135,000–$150,000. Confirma si el de Adel es Sport Platinum o V-Series antes de pagar $179,000.',
+          'Requiere capital alto (~€171k), pero deja el mayor beneficio absoluto en euros.'
+        ]
+      },
+      {
+        id: 'challenger-2010',
+        name: 'Dodge Challenger 2010 SRT8 6.1L',
+        subtitle: 'HEMI V8 • Pieza de Coleccionista',
+        km: '2,500 km',
+        image: 'assets/dodge-challenger-2010.jpg',
+        verdict: '🟡 SOLO SI BAJA DE $28K',
+        verdictClass: 'badge-low',
+        dubaiPriceUsd: 36750,
+        dubaiRangeText: '~$36,750 (AED 135k ref. Dubizzle colección)',
+        spainRangeText: '€25,000 – €35,000 (normal) | €42,000 – €48,000 (colección)',
+        spainFastEur: 42000,
+        spainMarketEur: 48000,
+        notes: [
+          'Adel no puso precio en el chat. Usamos $36,750 (AED 135,000) como referencia real de Dubizzle para unidad de colección.',
+          'En AutoScout24 Europa, los 2010 SRT8 normales valen €25k–€35k; solo unidades de colección con poquísimos km alcanzan €42k–€48k.',
+          'Venta lenta (nicho coleccionista). Introduce abajo el precio que te dé Adel para ver si te compensa.'
+        ]
+      }
+    ];
+
+    let saleMode = 'fast'; // 'fast' | 'market'
+    const state = VEHICLES.map(v => ({
+      ...v,
+      customDubaiUsd: v.dubaiPriceUsd,
+      customSpainEur: v.spainFastEur
+    }));
+
+    const fmtEur = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const fmtUsd = n => '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
+
+    function getParams() {
+      const fx = parseFloat(document.getElementById('fxRate').value) || 0.92;
+      const logistics = parseFloat(document.getElementById('logisticsCost').value) || 6500;
+      return { fx, logistics };
+    }
+
+    function renderAll() {
+      const { fx, logistics } = getParams();
+      const grid = document.getElementById('carsGrid');
+      const tbody = document.getElementById('summaryTableBody');
+      grid.innerHTML = '';
+      tbody.innerHTML = '';
+
+      let bestRoi = { val: -Infinity, name: '' };
+      let bestProfit = { val: -Infinity, name: '' };
+      let lowestEntry = { val: Infinity, name: '' };
+
+      state.forEach((car, idx) => {
+        const buyEur = car.customDubaiUsd * fx;
+        const totalCostEur = buyEur + logistics;
+        const sellEur = car.customSpainEur;
+        const netProfit = sellEur - totalCostEur;
+        const roi = totalCostEur > 0 ? (netProfit / totalCostEur) * 100 : 0;
+
+        if (roi > bestRoi.val) bestRoi = { val: roi, name: car.name };
+        if (netProfit > bestProfit.val) bestProfit = { val: netProfit, name: car.name };
+        if (totalCostEur < lowestEntry.val) lowestEntry = { val: totalCostEur, name: car.name };
+
+        const profitClass = netProfit >= 15000 ? 'profit-pos' : (netProfit >= 5000 ? 'profit-mid' : 'profit-neg');
+        const textClass = netProfit >= 15000 ? 'pos-text' : (netProfit >= 5000 ? 'warn-text' : 'neg-text');
+
+        const card = document.createElement('article');
+        card.className = 'car-card';
+        card.innerHTML = `
+          <div class="car-media">
+            <img src="${car.image}" alt="${car.name}" loading="lazy" />
+            <span class="verdict-badge ${car.verdictClass}">${car.verdict}</span>
+            <span class="km-badge">${car.km}</span>
+          </div>
+          <div class="car-body">
+            <div>
+              <h3 class="car-title">${car.name}</h3>
+              <div class="car-subtitle">${car.subtitle}</div>
+            </div>
+
+            <div class="sim-row">
+              <div class="sim-field">
+                <label>Compra Dubái ($ USD)</label>
+                <input type="number" step="500" value="${car.customDubaiUsd}" data-idx="${idx}" data-field="buy" />
+              </div>
+              <div class="sim-field">
+                <label>Venta España (€ EUR)</label>
+                <input type="number" step="500" value="${car.customSpainEur}" data-idx="${idx}" data-field="sell" />
+              </div>
+            </div>
+
+            <div class="breakdown">
+              <div class="b-row">
+                <span>Compra Dubái en Euros</span>
+                <strong>${fmtEur(buyEur)}</strong>
+              </div>
+              <div class="b-row">
+                <span>Logística hasta cliente ES</span>
+                <strong>+ ${fmtEur(logistics)}</strong>
+              </div>
+              <div class="b-divider"></div>
+              <div class="b-row">
+                <span>Coste Total Puesto en España</span>
+                <strong>${fmtEur(totalCostEur)}</strong>
+              </div>
+            </div>
+
+            <div class="profit-box ${profitClass}">
+              <div>
+                <div class="profit-label">Margen Neto Estimado</div>
+                <div class="profit-amount">${netProfit >= 0 ? '+' : ''}${fmtEur(netProfit)}</div>
+              </div>
+              <div class="profit-roi">${roi >= 0 ? '+' : ''}${roi.toFixed(1)}% ROI</div>
+            </div>
+
+            <details>
+              <summary>Ver comparativa Dubái vs España</summary>
+              <div class="details-content">
+                <div><strong>Mercado Dubái:</strong> ${car.dubaiRangeText}</div>
+                <div><strong>Mercado España / UE:</strong> ${car.spainRangeText}</div>
+                <ul>
+                  ${car.notes.map(n => `<li>${n}</li>`).join('')}
+                </ul>
+              </div>
+            </details>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${car.name}</strong></td>
+          <td class="num">${fmtUsd(car.customDubaiUsd)}</td>
+          <td class="num" style="color:var(--ink-muted);font-size:0.8rem;">${car.dubaiRangeText.split('(')[0].trim()}</td>
+          <td class="num">${fmtEur(totalCostEur)}</td>
+          <td class="num"><strong>${fmtEur(sellEur)}</strong></td>
+          <td class="num ${textClass}">${netProfit >= 0 ? '+' : ''}${fmtEur(netProfit)}</td>
+          <td class="num ${textClass}">${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('kpiBestRoi').textContent = `+${bestRoi.val.toFixed(1)}%`;
+      document.getElementById('kpiBestRoiSub').textContent = bestRoi.name;
+      document.getElementById('kpiBestProfit').textContent = `+${fmtEur(bestProfit.val)}`;
+      document.getElementById('kpiBestProfitSub').textContent = bestProfit.name;
+      document.getElementById('kpiLowestEntry').textContent = fmtEur(lowestEntry.val);
+
+      grid.querySelectorAll('input[data-idx]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          const val = parseFloat(e.target.value) || 0;
+          if (e.target.dataset.field === 'buy') state[i].customDubaiUsd = val;
+          if (e.target.dataset.field === 'sell') state[i].customSpainEur = val;
+          renderAll();
+        });
+      });
+    }
+
+    document.getElementById('fxRate').addEventListener('input', renderAll);
+    document.getElementById('logisticsCost').addEventListener('input', renderAll);
+
+    document.getElementById('modeFast').addEventListener('click', () => {
+      saleMode = 'fast';
+      document.getElementById('modeFast').classList.add('active');
+      document.getElementById('modeMarket').classList.remove('active');
+      state.forEach((c, i) => { c.customSpainEur = VEHICLES[i].spainFastEur; });
+      renderAll();
+    });
+
+    document.getElementById('modeMarket').addEventListener('click', () => {
+      saleMode = 'market';
+      document.getElementById('modeMarket').classList.add('active');
+      document.getElementById('modeFast').classList.remove('active');
+      state.forEach((c, i) => { c.customSpainEur = VEHICLES[i].spainMarketEur; });
+      renderAll();
+    });
+
+    // Drawer & Theme
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+    document.getElementById('menuOpenBtn').addEventListener('click', openDrawer);
+    document.getElementById('menuCloseBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙 Cambiar a Modo Oscuro' : '☀️ Cambiar a Modo Claro';
+    });
+
+    renderAll();
+  </script>
+
+  <!-- Sistema Espía Universal (Silencioso) -->
+  <script>
+    window.SPY_SITE_ID = "dubai-spain-car-arbitrage";
+    window.SPY_SITE_NAME = "Arbitraje Automotriz Dubai a Espana";
+    window.SPY_SITE_CATEGORY = "investors";
+  </script>
+  <script src="spy-tracker.js"></script>
+</body>
+</html>
