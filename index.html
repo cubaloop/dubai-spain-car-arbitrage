@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arbitraje Dubái → España | Selección Ayer (6 Coches en AED)</title>
+  <title>Arbitraje Dubái → España | 13 Coches Reales (Gold Car + Benjamin)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -54,10 +54,7 @@
       line-height: 1.5;
       transition: background 0.25s ease, color 0.25s ease;
     }
-    h1, h2, h3, .display-font {
-      font-family: 'Fraunces', Georgia, serif;
-      letter-spacing: -0.02em;
-    }
+    h1, h2, h3, .display-font { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
 
     /* Minimalist Header */
     header {
@@ -69,454 +66,164 @@
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
     }
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-    }
+    .header-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #FFFDF8;
-      display: grid;
-      place-items: center;
-      font-family: 'Fraunces', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
+      width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #FFFDF8;
+      display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.05rem;
     }
     .brand-text { font-weight: 800; font-size: 0.98rem; }
-    .brand-sub {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
+    .brand-sub { display: block; font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); display: grid; place-items: center; cursor: pointer; text-decoration: none;
     }
-    .icon-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
     .wa-btn { background: #25D366; border-color: #25D366; color: #ffffff; }
 
-    /* Drawer Menu */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 90;
-    }
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90; }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(320px, 86vw);
-      height: 100dvh;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      padding: 24px;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      position: fixed; top: 0; right: 0; width: min(320px, 86vw); height: 100dvh; background: var(--surface);
+      border-left: 1px solid var(--border); padding: 24px; transform: translateX(100%); transition: transform 0.25s;
+      z-index: 100; display: flex; flex-direction: column; gap: 14px;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .drawer-nav { display: flex; flex-direction: column; gap: 8px; }
-    .drawer-link {
-      padding: 12px 14px;
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 600;
-      background: var(--surface-alt);
-    }
+    .drawer-link { padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--ink); font-weight: 600; background: var(--surface-alt); }
     .drawer-btn {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.92rem;
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-weight: 700; cursor: pointer; text-align: left; font-family: inherit; font-size: 0.92rem;
     }
 
-    main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; }
+    main { max-width: 1320px; margin: 0 auto; padding: 26px 20px 64px; }
 
     /* Hero */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow); margin-bottom: 22px;
     }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
     }
-    .hero h1 { font-size: clamp(1.65rem, 3.1vw, 2.45rem); line-height: 1.15; margin-bottom: 10px; }
-    .hero-sub { color: var(--ink-muted); font-size: 0.96rem; max-width: 780px; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; margin-bottom: 10px; }
+    .hero-sub { color: var(--ink-muted); font-size: 0.95rem; max-width: 820px; margin-bottom: 20px; }
 
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-    .control-box {
-      background: var(--surface-alt);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .control-box label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-    }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .control-box { background: var(--surface-alt); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .control-box label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
     .control-box input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1rem;
-      font-family: inherit;
-      width: 100%;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+      color: var(--ink); font-weight: 700; font-size: 0.98rem; font-family: inherit; width: 100%;
     }
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      padding: 8px 6px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .mode-btn { border: none; background: transparent; color: var(--ink-muted); padding: 8px 6px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
     .mode-btn.active { background: var(--accent); color: #FFFDF8; }
 
     /* KPI Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .kpi-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-    .kpi-value { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; }
-    .kpi-note { font-size: 0.8rem; color: var(--ink-muted); margin-top: 4px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 20px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 6px; }
+    .kpi-value { font-family: 'Fraunces', serif; font-size: 1.55rem; font-weight: 700; }
+    .kpi-note { font-size: 0.78rem; color: var(--ink-muted); margin-top: 4px; }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 32px 0 16px;
+    /* Filter Pills */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 18px; align-items: center; justify-content: space-between; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-weight: 700; font-size: 0.84rem; cursor: pointer; font-family: inherit; transition: all 0.15s;
     }
-    .section-head h2 { font-size: 1.55rem; }
-    .section-head p { color: var(--ink-muted); font-size: 0.9rem; }
+    .pill-btn.active { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
 
     /* Car Cards Grid */
-    .cars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 22px;
-    }
+    .cars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
     .car-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
 
     /* Interactive Gallery */
-    .car-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: var(--surface-alt);
-      overflow: hidden;
-      user-select: none;
-    }
-    .car-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-      transition: opacity 0.2s ease;
-    }
+    .car-media { position: relative; aspect-ratio: 16 / 10; background: #0E1512; overflow: hidden; user-select: none; }
+    .car-media img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
     .verdict-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      backdrop-filter: blur(8px);
-      z-index: 2;
+      position: absolute; top: 12px; left: 12px; padding: 6px 11px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      backdrop-filter: blur(8px); z-index: 2;
     }
     .badge-top { background: rgba(15, 118, 110, 0.92); color: #fff; }
+    .badge-gold { background: rgba(122, 90, 30, 0.94); color: #fff; }
     .badge-warn { background: rgba(180, 83, 9, 0.92); color: #fff; }
 
     .angle-pill {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(9, 16, 13, 0.72);
-      color: #F2EDE0;
-      font-size: 0.7rem;
-      font-weight: 700;
-      z-index: 2;
+      position: absolute; top: 12px; right: 12px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(9, 16, 13, 0.74); color: #F2EDE0; font-size: 0.69rem; font-weight: 700; z-index: 2;
+    }
+    .source-tag {
+      position: absolute; bottom: 10px; left: 10px; padding: 4px 9px; border-radius: 999px;
+      background: rgba(9, 16, 13, 0.74); color: #D9B76F; font-size: 0.68rem; font-weight: 700; z-index: 2;
     }
     .gal-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(9, 16, 13, 0.65);
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      z-index: 3;
-      transition: background 0.15s ease;
+      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+      border: none; background: rgba(9, 16, 13, 0.68); color: #fff; font-size: 1.15rem; cursor: pointer;
+      display: grid; place-items: center; z-index: 3;
     }
-    .gal-nav:hover { background: rgba(9, 16, 13, 0.9); }
     .gal-prev { left: 10px; }
     .gal-next { right: 10px; }
     .gal-dots {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: rgba(9, 16, 13, 0.55);
-      z-index: 3;
+      position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; padding: 5px 9px;
+      border-radius: 999px; background: rgba(9, 16, 13, 0.6); z-index: 3;
     }
-    .gal-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
+    .gal-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.45); border: none; cursor: pointer; padding: 0; }
     .gal-dot.active { background: #fff; transform: scale(1.15); }
 
-    .car-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-    .car-title { font-size: 1.24rem; line-height: 1.2; }
-    .car-subtitle { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
+    .car-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 13px; flex: 1; }
+    .car-title { font-size: 1.2rem; line-height: 1.2; }
+    .car-subtitle { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
 
     .sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .sim-field { background: var(--surface-alt); border-radius: 14px; padding: 10px 12px; }
-    .sim-field label {
-      display: block;
-      font-size: 0.69rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
+    .sim-field { background: var(--surface-alt); border-radius: 14px; padding: 9px 11px; }
+    .sim-field label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
     .sim-field input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--ink);
-      font-family: inherit;
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 8px; font-weight: 800; font-size: 0.94rem; color: var(--ink); font-family: inherit;
     }
 
-    .breakdown {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.87rem;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--surface-alt);
-    }
+    .breakdown { display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; padding: 11px 13px; border-radius: 16px; background: var(--surface-alt); }
     .b-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .b-row span:first-child { color: var(--ink-muted); }
     .b-divider { height: 1px; background: var(--border); margin: 2px 0; }
 
-    .profit-box {
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .profit-box { border-radius: 16px; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; }
     .profit-pos { background: var(--green-bg); color: var(--green); }
     .profit-mid { background: var(--amber-bg); color: var(--amber); }
     .profit-neg { background: var(--red-bg); color: var(--red); }
-    .profit-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
-    .profit-amount { font-family: 'Fraunces', serif; font-size: 1.48rem; font-weight: 700; line-height: 1.1; }
-    .profit-roi {
-      font-size: 0.9rem;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      color: inherit;
-    }
-    [data-theme="dark"] .profit-roi { background: rgba(0, 0, 0, 0.3); }
+    .profit-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .profit-amount { font-family: 'Fraunces', serif; font-size: 1.44rem; font-weight: 700; line-height: 1.1; }
+    .profit-roi { font-size: 0.88rem; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.55); color: inherit; }
+    [data-theme="dark"] .profit-roi { background: rgba(0,0,0,0.3); }
 
-    details {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      background: var(--surface);
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.84rem;
-      color: var(--accent);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    details { border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 700; font-size: 0.83rem; color: var(--accent); list-style: none; display: flex; justify-content: space-between; align-items: center; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "+"; font-size: 1.1rem; font-weight: 700; }
     details[open] summary::after { content: "−"; }
-    .details-content {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.83rem;
-      color: var(--ink-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .details-content { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-muted); display: flex; flex-direction: column; gap: 6px; }
     .details-content ul { padding-left: 18px; }
     .details-content li { margin-bottom: 4px; }
 
-    /* Table */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.88rem; }
-    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
-    th {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      background: var(--surface-alt);
-    }
+    .section-head { margin: 34px 0 14px; }
+    .section-head h2 { font-size: 1.5rem; }
+    .section-head p { color: var(--ink-muted); font-size: 0.88rem; }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.86rem; }
+    th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); background: var(--surface-alt); }
     tr:last-child td { border-bottom: none; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .pos-text { color: var(--green); font-weight: 800; }
@@ -524,67 +231,36 @@
     .neg-text { color: var(--red); font-weight: 800; }
 
     /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 16, 13, 0.92);
-      display: none;
-      place-items: center;
-      z-index: 200;
-      padding: 20px;
-    }
+    .lightbox { position: fixed; inset: 0; background: rgba(9, 16, 13, 0.94); display: none; place-items: center; z-index: 200; padding: 20px; }
     .lightbox.open { display: grid; }
-    .lightbox img {
-      max-width: min(1100px, 95vw);
-      max-height: 85vh;
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
+    .lightbox img { max-width: min(1150px, 95vw); max-height: 88vh; border-radius: 14px; }
     .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      font-size: 1.3rem;
-      cursor: pointer;
+      position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
+      border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 1.3rem; cursor: pointer;
     }
 
     footer {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 20px 42px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
+      max-width: 1320px; margin: 0 auto; padding: 24px 20px 42px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 0.82rem; color: var(--ink-muted);
     }
     .footer-sig { font-weight: 700; color: var(--accent); }
 
     @media (max-width: 640px) {
       .cars-grid { grid-template-columns: 1fr; }
-      .hero { padding: 20px; }
+      .hero { padding: 18px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Minimalist Header -->
   <header>
     <div class="header-inner">
       <a href="#top" class="brand">
         <div class="brand-mark">DXB</div>
         <div>
           <span class="brand-text">Arbitraje Dubái → España</span>
-          <span class="brand-sub">Selección Ayer • 6 Coches (AED)</span>
+          <span class="brand-sub">13 Coches Reales • Fotos Originales Retocadas</span>
         </div>
       </a>
       <div class="header-actions">
@@ -604,7 +280,6 @@
     </div>
   </header>
 
-  <!-- Slide Drawer -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="drawer" class="drawer">
     <div class="drawer-head">
@@ -613,14 +288,13 @@
     </div>
     <nav class="drawer-nav">
       <a href="#simulador" class="drawer-link" onclick="closeDrawer()">⚙️ Parámetros (AED / €6,500)</a>
-      <a href="#vehiculos" class="drawer-link" onclick="closeDrawer()">🚗 Galería 6 Vehículos</a>
+      <a href="#vehiculos" class="drawer-link" onclick="closeDrawer()">🚗 Galería 13 Vehículos</a>
       <a href="#comparativa" class="drawer-link" onclick="closeDrawer()">📊 Tabla Comparativa</a>
     </nav>
     <button id="themeToggleBtn" class="drawer-btn">🌙 Cambiar a Modo Oscuro</button>
     <button onclick="window.print()" class="drawer-btn">🖨️ Imprimir / Guardar PDF</button>
   </aside>
 
-  <!-- Lightbox -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" aria-label="Cerrar">✕</button>
     <img id="lightboxImg" src="" alt="Vista ampliada" onclick="event.stopPropagation()" />
@@ -628,10 +302,10 @@
 
   <main id="top">
     <section id="simulador" class="hero">
-      <div class="eyebrow">📍 Selección Ayer (Chat Benjamin) • 6 Coches en AED → España</div>
-      <h1>Comparativa de Márgenes: Dubái (AED) vs Mercado España (€)</h1>
+      <div class="eyebrow">📸 100% Fotos Reales Originales (Mejoradas en Nitidez y Contraste)</div>
+      <h1>Comparativa Real Dubái (AED) → España (€)</h1>
       <p class="hero-sub">
-        Galerías limpias (sin carteles de precios ni nombres de tienda) con los <strong>6 vehículos enviados ayer</strong>. Todos los cálculos descuentan los <strong>€6,500 fijos de logística</strong> hasta entrega en España.
+        Incluye los <strong>7 vehículos de Gold Car</strong> y los <strong>6 vehículos del chat con Benjamin</strong> enviados ayer. Todas las fotos son las originales reales sin carteles de tienda ni precios, con <strong>€6,500 fijos de logística</strong> descontados.
       </p>
 
       <div class="controls-grid">
@@ -670,39 +344,39 @@
         <div class="kpi-note">Compra + €6,500 logística</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Ganancia Total (6 Coches)</div>
+        <div class="kpi-label">Ganancia Total (Selección)</div>
         <div class="kpi-value" id="kpiTotalProfit">—</div>
-        <div class="kpi-note">Suma neta de las 6 operaciones</div>
+        <div class="kpi-note" id="kpiCountSub">Suma neta de coches visibles</div>
       </div>
     </section>
 
     <section id="vehiculos">
-      <div class="section-head">
-        <div>
-          <h2>Los 6 Vehículos de Ayer (Galería Limpia)</h2>
-          <p>Usa las flechas <strong>‹ ›</strong> en cada foto para ver todos los ángulos o haz clic para ampliar.</p>
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button class="pill-btn active" data-filter="all" type="button">Todos (13)</button>
+          <button class="pill-btn" data-filter="gold" type="button">🏆 Gold Car (7)</button>
+          <button class="pill-btn" data-filter="benjamin" type="button">📱 Chat Benjamin (6)</button>
         </div>
+        <div style="font-size:0.84rem;color:var(--ink-muted);">Usa <strong>‹ ›</strong> para ver ángulos • Clic para ampliar</div>
       </div>
       <div id="carsGrid" class="cars-grid"></div>
     </section>
 
     <section id="comparativa">
       <div class="section-head">
-        <div>
-          <h2>Tabla Comparativa Rápida</h2>
-          <p>Ordenados de mayor a menor rentabilidad (ya descontando €6,500 de logística por coche).</p>
-        </div>
+        <h2>Tabla Comparativa Completa</h2>
+        <p>Todos los cálculos ya descuentan los €6,500 de logística por coche puesto en España.</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Vehículo y Año</th>
-              <th class="num">Compra Dubái (AED)</th>
-              <th class="num">Compra (€)</th>
-              <th class="num">Coste Total ES (€)</th>
-              <th class="num">Venta ES (€)</th>
-              <th class="num">Margen Neto (€)</th>
+              <th>Origen</th>
+              <th class="num">Compra Dubái</th>
+              <th class="num">Coste Total ES</th>
+              <th class="num">Venta ES</th>
+              <th class="num">Margen Neto</th>
               <th class="num">ROI %</th>
             </tr>
           </thead>
@@ -719,68 +393,207 @@
 
   <script>
     const VEHICLES = [
+      // GOLD CAR (7)
+      {
+        id: 'raptor-2017-blanco',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'Ford F-150 Raptor 2017 (Blanco)',
+        subtitle: '3.5L V6 EcoBoost 450 CV • Doble Cabina',
+        verdict: '🏆 #1 MEJOR ROI %',
+        verdictClass: 'badge-gold',
+        dubaiPriceAed: 80000,
+        spainRangeText: '€63,000 – €85,000 (AutoScout24 / Importadores ES)',
+        spainFastEur: 63000,
+        spainMarketEur: 74000,
+        gallery: [
+          { src: 'assets/gold/raptor-2017-blanco-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/raptor-2017-blanco-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/raptor-2017-blanco-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'Oportunidad brutal: 80,000 AED (~€20,104) + €6,500 logística = €26,604 puesto en España.',
+          'En España/UE los F-150 Raptor 2017 (450 CV) se venden entre €63,000 y €85,000.',
+          'Margen neto superior a +€36,000 incluso vendiendo al precio más bajo del mercado español.'
+        ]
+      },
+      {
+        id: 'raptor-2017-gris',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'Ford F-150 Raptor 2017 (Gris Plata)',
+        subtitle: '3.5L V6 EcoBoost 450 CV • Doble Cabina',
+        verdict: '🏆 #2 TOP MARGEN',
+        verdictClass: 'badge-gold',
+        dubaiPriceAed: 85000,
+        spainRangeText: '€63,000 – €85,000 (AutoScout24 / Importadores ES)',
+        spainFastEur: 63000,
+        spainMarketEur: 75000,
+        gallery: [
+          { src: 'assets/gold/raptor-2017-gris-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/raptor-2017-gris-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/raptor-2017-gris-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'Coste total puesto en España: €27,861 (85,000 AED + €6,500).',
+          'Mismo nivel de exclusividad que el blanco; altísima demanda entre compradores de pick-ups americanas en España.'
+        ]
+      },
+      {
+        id: 'silverado-2018',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'Chevrolet Silverado Z71 2018 (Negro)',
+        subtitle: 'V8 • Paquete Off-Road Z71',
+        verdict: '🔥 +94% ROI',
+        verdictClass: 'badge-top',
+        dubaiPriceAed: 52000,
+        spainRangeText: '€35,000 – €55,000 (AutoScout24 UE/ES)',
+        spainFastEur: 38000,
+        spainMarketEur: 45000,
+        gallery: [
+          { src: 'assets/gold/silverado-2018-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/silverado-2018-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/silverado-2018-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'Ticket muy contenido: 52,000 AED (~€13,068) + €6,500 = €19,568 puesto en España.',
+          'El acabado Z71 se cotiza muy fuerte en Europa entre €38,000 y €55,000.'
+        ]
+      },
+      {
+        id: 'yukon-2018',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'GMC Yukon Denali 2018 (Blanco)',
+        subtitle: 'V8 6.2L • Tope de Gama Denali',
+        verdict: '🔥 +76% ROI',
+        verdictClass: 'badge-top',
+        dubaiPriceAed: 60000,
+        spainRangeText: '€35,000 – €48,000 (Europa Central / Importadores)',
+        spainFastEur: 38000,
+        spainMarketEur: 44000,
+        gallery: [
+          { src: 'assets/gold/yukon-2018-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/yukon-2018-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/yukon-2018-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'SUV de lujo americano que no se vende oficialmente en España; compite con Escalade.',
+          'Coste puesto en España de €21,578 frente a €38,000–€48,000 en Europa.'
+        ]
+      },
       {
         id: 'mustang-2017',
+        source: 'benjamin',
+        sourceLabel: 'Chat Benjamin',
         name: 'Ford Mustang 2017 (Negro)',
         subtitle: 'Generación S550 • Interior Negro',
-        verdict: '🚀 MEJOR ROI %',
+        verdict: '🚀 TICKET BAJO',
         verdictClass: 'badge-top',
         dubaiPriceAed: 30000,
         spainRangeText: '€24,000 – €32,000 (EcoBoost/V6) | €35,000 – €48,000 (GT V8)',
         spainFastEur: 24500,
         spainMarketEur: 28500,
         gallery: [
-          { src: 'assets/mustang-2017-ext.jpg', label: 'Exterior Frontal' },
-          { src: 'assets/mustang-2017-int.jpg', label: 'Interior Deportivo' }
+          { src: 'assets/benjamin/mustang-2017-front.jpg', label: 'Frontal' },
+          { src: 'assets/benjamin/mustang-2017-int.jpg', label: 'Interior' }
         ],
         notes: [
-          'Ticket de entrada bajísimo: 30,000 AED (~€7,539) + €6,500 logística = €14,039 puesto en España.',
-          'En Coches.net y AutoScout24 España los Mustang 2017 arrancan en €24,000 (EcoBoost) y suben hasta €48,000 si es GT V8.',
-          'Alta rotación en España y porta Etiqueta C verde de la DGT.'
+          'La inversión más baja de toda la lista: €14,039 puesto en España.',
+          'Alta rotación en Coches.net España y Etiqueta C verde.'
         ]
       },
       {
-        id: 'patrol-2017',
+        id: 'patrol-2017-benja',
+        source: 'benjamin',
+        sourceLabel: 'Chat Benjamin',
         name: 'Nissan Patrol Y62 2017 (Gris Oscuro)',
-        subtitle: 'V8 • Interior Cuero Beige',
-        verdict: '🔥 MAYOR GANANCIA €',
+        subtitle: 'V8 • Interior Beige',
+        verdict: '🔥 +72% ROI',
         verdictClass: 'badge-top',
         dubaiPriceAed: 62000,
         spainRangeText: '€38,000 – €52,000 (Importación Y62 V8 en UE/ES)',
         spainFastEur: 38000,
         spainMarketEur: 45000,
         gallery: [
-          { src: 'assets/patrol-2017-ext.jpg', label: 'Exterior Frontal' },
-          { src: 'assets/patrol-2017-int.jpg', label: 'Interior Beige' }
+          { src: 'assets/benjamin/patrol-2017-front.jpg', label: 'Frontal' },
+          { src: 'assets/benjamin/patrol-2017-int.jpg', label: 'Interior Beige' }
         ],
         notes: [
-          'El Nissan Patrol Y62 V8 NO se vendió oficialmente en España; es un todoterreno de lujo muy exclusivo en Europa.',
-          'En AutoScout24 Europa, unidades 2017 importadas cotizan entre €38,000 y €52,000.',
-          'Deja el mayor beneficio neto en euros de toda la selección (+€15,900 en venta rápida).'
+          'El Patrol Y62 V8 no se vende oficial en España; muy cotizado por importadores europeos.',
+          'Margen neto superior a +€15,900 en venta rápida.'
         ]
       },
       {
-        id: 'patrol-2015',
+        id: 'patrol-2020-gris',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'Nissan Patrol Y62 2020 (Gris Plata)',
+        subtitle: 'Restyling 2020 • V8',
+        verdict: '🔥 +69% ROI',
+        verdictClass: 'badge-top',
+        dubaiPriceAed: 80000,
+        spainRangeText: '€45,000 – €55,000+ (AutoScout24 Europa)',
+        spainFastEur: 45000,
+        spainMarketEur: 52000,
+        gallery: [
+          { src: 'assets/gold/patrol-2020-gris-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/patrol-2020-gris-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/patrol-2020-gris-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'Restyling 2020 a muy buen precio en Dubái (80,000 AED vs 95,000 AED del blanco).',
+          'En Europa los Patrol Y62 2020 cotizan entre €45,000 y €55,000.'
+        ]
+      },
+      {
+        id: 'patrol-2015-benja',
+        source: 'benjamin',
+        sourceLabel: 'Chat Benjamin',
         name: 'Nissan Patrol Y62 2015 (Gris Plata)',
-        subtitle: 'V8 • Interior Cuero Marrón/Tabaco',
-        verdict: '🔥 TOP RENTABILIDAD',
+        subtitle: 'V8 • Interior Cuero Tabaco • GCC',
+        verdict: '🔥 +68% ROI',
         verdictClass: 'badge-top',
         dubaiPriceAed: 50000,
         spainRangeText: '€32,000 – €45,000 (Importación Y62 V8 en UE/ES)',
         spainFastEur: 32000,
         spainMarketEur: 38000,
         gallery: [
-          { src: 'assets/patrol-2015-ext.jpg', label: 'Exterior Frontal' },
-          { src: 'assets/patrol-2015-int.jpg', label: 'Interior Tabaco' }
+          { src: 'assets/benjamin/patrol-2015-front.jpg', label: 'Frontal Limpio' },
+          { src: 'assets/benjamin/patrol-2015-int.jpg', label: 'Interior Tabaco' }
         ],
         notes: [
-          'Confirmado año 2015/02 en placa VIN de puerta (GCC Spec).',
-          'Coste puesto en España de solo ~€19,065 frente a un mercado europeo de €32,000–€45,000.',
-          'Interior en cuero marrón/tabaco muy demandado por compradores de SUV premium.'
+          'Confirmado 2015/02 en placa VIN. Seleccionada la foto frontal limpia sin cartel de tienda.',
+          'Coste puesto en España de solo €19,065.'
+        ]
+      },
+      {
+        id: 'patrol-2018-negro',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'Nissan Patrol Y62 2018 (Negro)',
+        subtitle: 'V8 • Negro Brillante',
+        verdict: '✅ +66% ROI',
+        verdictClass: 'badge-top',
+        dubaiPriceAed: 70000,
+        spainRangeText: '€40,000 – €50,000 (AutoScout24 Europa)',
+        spainFastEur: 40000,
+        spainMarketEur: 47000,
+        gallery: [
+          { src: 'assets/gold/patrol-2018-negro-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/patrol-2018-negro-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/patrol-2018-negro-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'Coste total puesto en España: €24,091.',
+          'Color negro muy buscado en segmento SUV de lujo europeo.'
         ]
       },
       {
         id: 'wrangler-2015',
+        source: 'benjamin',
+        sourceLabel: 'Chat Benjamin',
         name: 'Jeep Wrangler JK 2015 (Negro)',
         subtitle: '4x4 • Interior Negro',
         verdict: '✅ ALTA LIQUIDEZ',
@@ -790,17 +603,41 @@
         spainFastEur: 26500,
         spainMarketEur: 30500,
         gallery: [
-          { src: 'assets/wrangler-2015-ext.jpg', label: 'Exterior Frontal' },
-          { src: 'assets/wrangler-2015-rear.jpg', label: 'Exterior Trasero' }
+          { src: 'assets/benjamin/wrangler-2015-front.jpg', label: 'Frontal' },
+          { src: 'assets/benjamin/wrangler-2015-rear.jpg', label: 'Trasero' },
+          { src: 'assets/benjamin/wrangler-2015-int.jpg', label: 'Interior' }
         ],
         notes: [
-          'El Jeep Wrangler mantiene uno de los valores residuales más altos de España.',
-          'En Coches.net los 2015 con más de 120,000 km se venden entre €26,000 y €34,000.',
-          'Excelente equilibrio entre inversión baja (~€17k) y venta muy rápida.'
+          'Uno de los 4x4 más líquidos de España; valor residual altísimo.',
+          'Inversión baja (~€17,055) con salida muy rápida.'
+        ]
+      },
+      {
+        id: 'patrol-2020-blanco',
+        source: 'gold',
+        sourceLabel: 'Gold Car',
+        name: 'Nissan Patrol Y62 2020 (Blanco)',
+        subtitle: 'Restyling 2020 • V8',
+        verdict: '✅ +55% ROI',
+        verdictClass: 'badge-top',
+        dubaiPriceAed: 95000,
+        spainRangeText: '€47,000 – €58,000 (AutoScout24 Europa)',
+        spainFastEur: 47000,
+        spainMarketEur: 55000,
+        gallery: [
+          { src: 'assets/gold/patrol-2020-blanco-front.jpg', label: 'Frontal' },
+          { src: 'assets/gold/patrol-2020-blanco-rear.jpg', label: 'Trasero' },
+          { src: 'assets/gold/patrol-2020-blanco-int.jpg', label: 'Interior' }
+        ],
+        notes: [
+          'Restyling 2020 blanco; cuesta 15,000 AED más que el gris plata de Gold Car.',
+          'Aun así deja +€16,600 en venta rápida.'
         ]
       },
       {
         id: 'wrangler-2017',
+        source: 'benjamin',
+        sourceLabel: 'Chat Benjamin',
         name: 'Jeep Wrangler JK 2017 (Blanco)',
         subtitle: '4x4 • Interior Negro',
         verdict: '✅ MUY DEMANDADO',
@@ -810,37 +647,39 @@
         spainFastEur: 30500,
         spainMarketEur: 35000,
         gallery: [
-          { src: 'assets/wrangler-2017-ext.jpg', label: 'Exterior Frontal' },
-          { src: 'assets/wrangler-2017-int.jpg', label: 'Interior Negro' }
+          { src: 'assets/benjamin/wrangler-2017-front.jpg', label: 'Frontal' },
+          { src: 'assets/benjamin/wrangler-2017-int.jpg', label: 'Interior' }
         ],
         notes: [
-          'Último año de la generación JK antes del cambio a JL; muy buscado en España.',
-          'Unidades 2017 en España se anuncian entre €30,000 y €38,000 (más de €40k en versiones cuidadas).',
-          'Margen sólido superior a €10,600 incluso vendiendo por debajo de la media.'
+          'Último año de la generación JK; muy demandado en España.',
+          'Margen sólido superior a +€10,600 en venta rápida.'
         ]
       },
       {
         id: 'montero-2023',
+        source: 'benjamin',
+        sourceLabel: 'Chat Benjamin',
         name: 'Mitsubishi Montero Sport 2023 (Negro)',
-        subtitle: 'Pajero Sport • Interior Cuero Negro',
+        subtitle: 'Pajero Sport • Cuero Negro',
         verdict: '⚠️ MARGEN AJUSTADO',
         verdictClass: 'badge-warn',
         dubaiPriceAed: 82000,
-        spainRangeText: '€28,000 – €35,000 (Importación UE; no oficial en ES)',
+        spainRangeText: '€28,000 – €35,000 (Importación UE)',
         spainFastEur: 30000,
         spainMarketEur: 35000,
         gallery: [
-          { src: 'assets/montero-2023-ext.jpg', label: 'Exterior Frontal' },
-          { src: 'assets/montero-2023-int.jpg', label: 'Interior Cuero Negro' }
+          { src: 'assets/benjamin/montero-2023-front.jpg', label: 'Frontal' },
+          { src: 'assets/benjamin/montero-2023-rear.jpg', label: 'Trasero' },
+          { src: 'assets/benjamin/montero-2023-int.jpg', label: 'Interior' }
         ],
         notes: [
-          'Es el coche más moderno (2023), pero también el de mayor coste de entrada (82,000 AED ≈ €20,607 + €6,500 = €27,107).',
-          'No se vende oficialmente en la UE; en exportación/importación europea ronda €28k–€35k.',
-          'Conviene negociar el precio en Dubái por debajo de 72,000 AED para mejorar el ROI.'
+          'Coste de entrada alto (€27,107 puesto en España) frente a un techo de €30k–€35k en Europa.',
+          'Solo recomendable si se negocia por debajo de 72,000 AED.'
         ]
       }
     ];
 
+    let activeFilter = 'all';
     const state = VEHICLES.map(v => ({
       ...v,
       customDubaiAed: v.dubaiPriceAed,
@@ -861,31 +700,23 @@
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('open');
     }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 
     function stepGallery(idx, delta) {
       const car = state[idx];
-      const len = car.gallery.length;
-      car.imgIdx = (car.imgIdx + delta + len) % len;
+      car.imgIdx = (car.imgIdx + delta + car.gallery.length) % car.gallery.length;
       updateCardGallery(idx);
     }
-
     function setGallery(idx, imgIdx) {
       state[idx].imgIdx = imgIdx;
       updateCardGallery(idx);
     }
-
     function updateCardGallery(idx) {
       const car = state[idx];
       const slide = car.gallery[car.imgIdx];
       const imgEl = document.getElementById(`car-img-${idx}`);
       const lblEl = document.getElementById(`car-lbl-${idx}`);
-      if (imgEl) {
-        imgEl.src = slide.src;
-        imgEl.onclick = () => openLightbox(slide.src);
-      }
+      if (imgEl) { imgEl.src = slide.src; imgEl.onclick = () => openLightbox(slide.src); }
       if (lblEl) lblEl.textContent = `${slide.label} (${car.imgIdx + 1}/${car.gallery.length})`;
       document.querySelectorAll(`[data-dot-car="${idx}"]`).forEach((dot, dIdx) => {
         dot.classList.toggle('active', dIdx === car.imgIdx);
@@ -903,8 +734,12 @@
       let bestProfit = { val: -Infinity, name: '' };
       let lowestEntry = { val: Infinity, name: '' };
       let totalProfit = 0;
+      let visibleCount = 0;
 
       state.forEach((car, idx) => {
+        if (activeFilter !== 'all' && car.source !== activeFilter) return;
+        visibleCount++;
+
         const buyEur = car.customDubaiAed * fx;
         const totalCostEur = buyEur + logistics;
         const sellEur = car.customSpainEur;
@@ -916,8 +751,8 @@
         if (netProfit > bestProfit.val) bestProfit = { val: netProfit, name: car.name };
         if (totalCostEur < lowestEntry.val) lowestEntry = { val: totalCostEur, name: car.name };
 
-        const profitClass = netProfit >= 9000 ? 'profit-pos' : (netProfit >= 3000 ? 'profit-mid' : 'profit-neg');
-        const textClass = netProfit >= 9000 ? 'pos-text' : (netProfit >= 3000 ? 'warn-text' : 'neg-text');
+        const profitClass = netProfit >= 12000 ? 'profit-pos' : (netProfit >= 5000 ? 'profit-mid' : 'profit-neg');
+        const textClass = netProfit >= 12000 ? 'pos-text' : (netProfit >= 5000 ? 'warn-text' : 'neg-text');
         const slide = car.gallery[car.imgIdx];
 
         const card = document.createElement('article');
@@ -927,6 +762,7 @@
             <img id="car-img-${idx}" src="${slide.src}" alt="${car.name}" loading="lazy" onclick="openLightbox('${slide.src}')" />
             <span class="verdict-badge ${car.verdictClass}">${car.verdict}</span>
             <span id="car-lbl-${idx}" class="angle-pill">${slide.label} (${car.imgIdx + 1}/${car.gallery.length})</span>
+            <span class="source-tag">${car.sourceLabel}</span>
             <button class="gal-nav gal-prev" type="button" onclick="stepGallery(${idx}, -1)" aria-label="Anterior">‹</button>
             <button class="gal-nav gal-next" type="button" onclick="stepGallery(${idx}, 1)" aria-label="Siguiente">›</button>
             <div class="gal-dots">
@@ -938,7 +774,6 @@
               <h3 class="car-title">${car.name}</h3>
               <div class="car-subtitle">${car.subtitle}</div>
             </div>
-
             <div class="sim-row">
               <div class="sim-field">
                 <label>Compra Dubái (AED)</label>
@@ -949,23 +784,12 @@
                 <input type="number" step="500" value="${car.customSpainEur}" data-idx="${idx}" data-field="sell" />
               </div>
             </div>
-
             <div class="breakdown">
-              <div class="b-row">
-                <span>Compra Dubái en Euros</span>
-                <strong>${fmtEur(buyEur)}</strong>
-              </div>
-              <div class="b-row">
-                <span>Logística hasta cliente ES</span>
-                <strong>+ ${fmtEur(logistics)}</strong>
-              </div>
+              <div class="b-row"><span>Compra Dubái en Euros</span><strong>${fmtEur(buyEur)}</strong></div>
+              <div class="b-row"><span>Logística hasta cliente ES</span><strong>+ ${fmtEur(logistics)}</strong></div>
               <div class="b-divider"></div>
-              <div class="b-row">
-                <span>Coste Total Puesto en España</span>
-                <strong>${fmtEur(totalCostEur)}</strong>
-              </div>
+              <div class="b-row"><span>Coste Total Puesto en España</span><strong>${fmtEur(totalCostEur)}</strong></div>
             </div>
-
             <div class="profit-box ${profitClass}">
               <div>
                 <div class="profit-label">Margen Neto Estimado</div>
@@ -973,14 +797,11 @@
               </div>
               <div class="profit-roi">${roi >= 0 ? '+' : ''}${roi.toFixed(1)}% ROI</div>
             </div>
-
             <details>
               <summary>Ver análisis mercado España</summary>
               <div class="details-content">
                 <div><strong>Rango España / UE:</strong> ${car.spainRangeText}</div>
-                <ul>
-                  ${car.notes.map(n => `<li>${n}</li>`).join('')}
-                </ul>
+                <ul>${car.notes.map(n => `<li>${n}</li>`).join('')}</ul>
               </div>
             </details>
           </div>
@@ -990,8 +811,8 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><strong>${car.name}</strong></td>
+          <td style="color:var(--ink-muted);font-size:0.8rem;">${car.sourceLabel}</td>
           <td class="num">${fmtAed(car.customDubaiAed)}</td>
-          <td class="num">${fmtEur(buyEur)}</td>
           <td class="num">${fmtEur(totalCostEur)}</td>
           <td class="num"><strong>${fmtEur(sellEur)}</strong></td>
           <td class="num ${textClass}">${netProfit >= 0 ? '+' : ''}${fmtEur(netProfit)}</td>
@@ -1006,6 +827,7 @@
       document.getElementById('kpiBestProfitSub').textContent = bestProfit.name;
       document.getElementById('kpiLowestEntry').textContent = fmtEur(lowestEntry.val);
       document.getElementById('kpiTotalProfit').textContent = `${totalProfit >= 0 ? '+' : ''}${fmtEur(totalProfit)}`;
+      document.getElementById('kpiCountSub').textContent = `Suma neta de ${visibleCount} operaciones`;
 
       grid.querySelectorAll('input[data-idx]').forEach(inp => {
         inp.addEventListener('change', (e) => {
@@ -1018,6 +840,15 @@
       });
     }
 
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
     document.getElementById('fxRate').addEventListener('input', renderAll);
     document.getElementById('logisticsCost').addEventListener('input', renderAll);
 
@@ -1027,7 +858,6 @@
       state.forEach((c, i) => { c.customSpainEur = VEHICLES[i].spainFastEur; });
       renderAll();
     });
-
     document.getElementById('modeMarket').addEventListener('click', () => {
       document.getElementById('modeMarket').classList.add('active');
       document.getElementById('modeFast').classList.remove('active');
