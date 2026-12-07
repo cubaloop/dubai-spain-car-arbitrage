@@ -354,6 +354,15 @@
               <span class="price-label">Precio Final España</span>
               <span class="price-val">${fmtEur(car.priceEur)}</span>
             </div>
+            <details class="spain-compare">
+              <summary>🇪🇸 En España: ${car.spainRange} (Ver comparativa)</summary>
+              <div class="spain-body">
+                <div>${car.spainNote}</div>
+                <div class="spain-links">
+                  ${car.links.map(l => `<a class="spain-link" href="${l.url}" target="_blank" rel="noopener">🔗 Ver en ${l.label}</a>`).join('')}
+                </div>
+              </div>
+            </details>
             <div class="card-actions">
               <a class="btn-buy" href="https://wa.me/${BENJAMIN_WA}?text=${buyMsg}" target="_blank" rel="noopener">Comprar</a>
               <button class="btn-share" type="button" onclick="shareCar(${idx})" aria-label="Compartir por WhatsApp">
