@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coches Deportivos Primera y Segunda Mano | F1rst Motors Dubái vs UE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1E7; --surface: #FFFDF8; --surface-alt: #EFE8DA;
+      --ink: #14201B; --ink-muted: #4A5A52; --accent: #7A5A1E; --accent-soft: rgba(122,90,30,0.12);
+      --border: rgba(20,32,27,0.12); --green: #0F766E; --green-bg: rgba(15,118,110,0.12);
+      --amber: #B45309; --amber-bg: rgba(180,83,9,0.12); --red: #B91C1C; --red-bg: rgba(185,28,28,0.12);
+      --shadow: 0 12px 32px rgba(20,32,27,0.06); --radius: 24px;
+    }
+    [data-theme="dark"] {
+      --bg: #09100D; --surface: #121D18; --surface-alt: #182721;
+      --ink: #F2EDE0; --ink-muted: #A3B3AC; --accent: #D9B76F; --accent-soft: rgba(217,183,111,0.14);
+      --border: rgba(242,237,224,0.12); --green: #34D399; --green-bg: rgba(52,211,153,0.14);
+      --amber: #FBBF24; --amber-bg: rgba(251,191,36,0.14); --red: #F87171; --red-bg: rgba(248,113,113,0.14);
+      --shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    h1, h2, h3, .display-font { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+
+    header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .header-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #FFFDF8; display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 700; }
+    .brand-text { font-weight: 800; font-size: 0.96rem; }
+    .brand-sub { display: block; font-size: 0.7rem; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; text-decoration: none; }
+    .wa-btn { background: #25D366; border-color: #25D366; color: #fff; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(320px, 86vw); height: 100dvh; background: var(--surface); border-left: 1px solid var(--border); padding: 24px; transform: translateX(100%); transition: transform 0.25s; z-index: 100; display: flex; flex-direction: column; gap: 12px; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .drawer-nav { display: flex; flex-direction: column; gap: 8px; }
+    .drawer-link { padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--ink); font-weight: 600; background: var(--surface-alt); }
+    .drawer-btn { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; text-align: left; font-family: inherit; }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 26px 20px 64px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); margin-bottom: 22px; }
+    .eyebrow { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15; margin-bottom: 10px; }
+    .hero-sub { color: var(--ink-muted); font-size: 0.94rem; max-width: 860px; margin-bottom: 18px; }
+
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .control-box { background: var(--surface-alt); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .control-box label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+    .control-box input { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; color: var(--ink); font-weight: 700; font-size: 0.98rem; font-family: inherit; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .mode-btn { border: none; background: transparent; color: var(--ink-muted); padding: 8px 6px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+    .mode-btn.active { background: var(--accent); color: #FFFDF8; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 20px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
+    .kpi-value { font-family: 'Fraunces', serif; font-size: 1.55rem; font-weight: 700; }
+    .kpi-note { font-size: 0.78rem; color: var(--ink-muted); margin-top: 3px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 18px; align-items: center; justify-content: space-between; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit; }
+    .pill-btn.active { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
+
+    .cars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 22px; }
+    .car-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .car-media { position: relative; aspect-ratio: 16 / 10; background: #0E1512; overflow: hidden; }
+    .car-media img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+    .verdict-badge { position: absolute; top: 12px; left: 12px; padding: 6px 11px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; z-index: 2; }
+    .badge-gold { background: rgba(122,90,30,0.94); color: #fff; }
+    .badge-top { background: rgba(15,118,110,0.92); color: #fff; }
+    .cond-pill { position: absolute; bottom: 10px; left: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(9,16,13,0.78); color: #D9B76F; font-size: 0.7rem; font-weight: 700; z-index: 2; }
+    .angle-pill { position: absolute; top: 12px; right: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(9,16,13,0.74); color: #F2EDE0; font-size: 0.69rem; font-weight: 700; z-index: 2; }
+    .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(9,16,13,0.68); color: #fff; font-size: 1.15rem; cursor: pointer; display: grid; place-items: center; z-index: 3; }
+    .gal-prev { left: 10px; } .gal-next { right: 10px; }
+
+    .car-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .car-title { font-size: 1.18rem; line-height: 1.2; }
+    .car-subtitle { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sim-field { background: var(--surface-alt); border-radius: 14px; padding: 9px 11px; }
+    .sim-field label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
+    .sim-field input { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-weight: 800; font-size: 0.92rem; color: var(--ink); font-family: inherit; }
+
+    .breakdown { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; padding: 11px 13px; border-radius: 16px; background: var(--surface-alt); }
+    .b-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .b-row span:first-child { color: var(--ink-muted); }
+    .b-divider { height: 1px; background: var(--border); margin: 2px 0; }
+
+    .profit-box { border-radius: 16px; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; }
+    .profit-pos { background: var(--green-bg); color: var(--green); }
+    .profit-mid { background: var(--amber-bg); color: var(--amber); }
+    .profit-neg { background: var(--red-bg); color: var(--red); }
+    .profit-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+    .profit-amount { font-family: 'Fraunces', serif; font-size: 1.42rem; font-weight: 700; line-height: 1.1; }
+    .profit-roi { font-size: 0.86rem; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.55); color: inherit; }
+    [data-theme="dark"] .profit-roi { background: rgba(0,0,0,0.3); }
+
+    details { border: 1px solid var(--border); border-radius: 14px; padding: 10px 13px; background: var(--surface); font-size: 0.82rem; }
+    summary { cursor: pointer; font-weight: 700; color: var(--accent); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.05rem; }
+    details[open] summary::after { content: "−"; }
+    .details-content { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--ink-muted); display: flex; flex-direction: column; gap: 7px; }
+    .details-content ul { padding-left: 18px; }
+    .src-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .src-link { padding: 5px 10px; border-radius: 8px; background: var(--surface-alt); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.74rem; border: 1px solid var(--border); }
+    .src-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow); margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 0.85rem; }
+    th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.71rem; text-transform: uppercase; color: var(--ink-muted); background: var(--surface-alt); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pos-text { color: var(--green); font-weight: 800; }
+    .warn-text { color: var(--amber); font-weight: 800; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(9,16,13,0.94); display: none; place-items: center; z-index: 200; padding: 20px; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: min(1150px, 95vw); max-height: 88vh; border-radius: 14px; }
+    .lightbox-close { position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 1.3rem; cursor: pointer; }
+
+    footer { max-width: 1320px; margin: 0 auto; padding: 24px 20px 42px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--ink-muted); }
+    .footer-sig { font-weight: 700; color: var(--accent); }
+    @media (max-width: 640px) { .cars-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">F1</div>
+        <div>
+          <span class="brand-text">Coches Deportivos 1ra y 2da Mano</span>
+          <span class="brand-sub">F1rst Motors Dubái → UE / España (Interno)</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="https://wa.me/971508379080" target="_blank" rel="noopener" class="icon-btn wa-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.91 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+        </a>
+        <button id="menuOpenBtn" class="icon-btn" aria-label="Menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-head">
+      <strong class="display-font">Navegación Interna</strong>
+      <button id="menuCloseBtn" class="icon-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-link">⬅️ Volver al Panel Principal (11 SUVs/4x4)</a>
+      <a href="#vehiculos" class="drawer-link" onclick="closeDrawer()">🏎️ Top 11 Deportivos F1rst Motors</a>
+      <a href="#comparativa" class="drawer-link" onclick="closeDrawer()">📊 Tabla Resumen UE / España</a>
+      <a href="catalogo.html" class="drawer-link">🌐 Catálogo Público Skylink</a>
+    </nav>
+    <button id="themeToggleBtn" class="drawer-btn">🌙 Cambiar a Modo Oscuro</button>
+  </aside>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close">✕</button>
+    <img id="lightboxImg" src="" alt="Ampliada" onclick="event.stopPropagation()" />
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">🏎️ Filtrados de 72 Coches en F1rst Motors • Solo los Mejores Márgenes UE / España</div>
+      <h1>Coches Deportivos: Primera y Segunda Mano (F1rst Motors)</h1>
+      <p class="hero-sub">
+        Analizamos los <strong>72 vehículos disponibles con precio</strong> en <em>f1rstmotors.com</em> frente a <strong>AutoScout24.es, Coches.net y Mobile.de</strong>. Aquí tienes únicamente los <strong>11 ganadores con mayor margen neto</strong> tras descontar <strong>€6,500 de logística</strong>, separados en <strong>Primera Mano (0 km)</strong> y <strong>Segunda Mano</strong>.
+      </p>
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="fxRate">Tipo de Cambio (1 AED → EUR)</label>
+          <input id="fxRate" type="number" step="0.001" value="0.2513" />
+        </div>
+        <div class="control-box">
+          <label for="logisticsCost">Gasto Logística Fijo (€ / coche)</label>
+          <input id="logisticsCost" type="number" step="100" value="6500" />
+        </div>
+        <div class="control-box">
+          <label>Estrategia de Venta en UE / España</label>
+          <div class="mode-switch">
+            <button id="modeFast" class="mode-btn active" type="button">⚡ Venta Rápida</button>
+            <button id="modeMarket" class="mode-btn" type="button">📈 Precio Mercado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi-card"><div class="kpi-label">Mayor Margen Neto (€)</div><div class="kpi-value" id="kpiBestProfit">—</div><div class="kpi-note" id="kpiBestProfitSub">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Mejor ROI %</div><div class="kpi-value" id="kpiBestRoi">—</div><div class="kpi-note" id="kpiBestRoiSub">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Ganancia Total (Selección)</div><div class="kpi-value" id="kpiTotalProfit">—</div><div class="kpi-note" id="kpiCountSub">—</div></div>
+    </section>
+
+    <section id="vehiculos">
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button class="pill-btn active" data-filter="all" type="button">Todos (11)</button>
+          <button class="pill-btn" data-filter="new" type="button">🆕 Primera Mano — 0 km (6)</button>
+          <button class="pill-btn" data-filter="used" type="button">🔄 Segunda Mano (5)</button>
+        </div>
+        <div style="font-size:0.84rem;color:var(--ink-muted);">Usa <strong>‹ ›</strong> para ver galería • Clic para ampliar</div>
+      </div>
+      <div id="carsGrid" class="cars-grid"></div>
+    </section>
+
+    <section id="comparativa" style="margin-top:34px;">
+      <h2 class="display-font" style="font-size:1.5rem;margin-bottom:6px;">Tabla Comparativa F1rst Motors vs UE / España</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vehículo</th>
+              <th>Subcategoría</th>
+              <th class="num">F1rst Motors (AED)</th>
+              <th class="num">Coste Total ES (€)</th>
+              <th class="num">Venta UE/ES (€)</th>
+              <th class="num">Margen Neto (€)</th>
+              <th class="num">ROI %</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Fuentes: F1rst Motors Dubái, AutoScout24.es, Coches.net y Mobile.de.</div>
+    <div class="footer-sig">Developed by Tecnoemprende</div>
+  </footer>
+
+  <script>
+    const CARS = [{"id": 568, "cond": "new", "condLabel": "Primera Mano (0 km)", "name": "Porsche 911 S/T (2024)", "year": "2024", "km": 0, "body": "Coupe", "dubaiAed": 1699995, "f1rstUrl": "https://f1rstmotors.com/cars/911-st-porsche", "verdict": "🏆 #1 MAYOR MARGEN", "vClass": "badge-gold", "euRange": "550.000 € – 633.000 € (España ~579.990 €)", "euFast": 555000, "euMarket": 580000, "notes": ["Edición limitada a 1.963 unidades (0 km). En España concesionarios especializados lo anuncian en ~579.990 € y en Europa hasta 633.000 €.", "Coste puesto en España ~433.709 € → Margen neto superior a +120.000 €."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/porsche/911?q=S%2FT&fregfrom=2024"}, {"label": "Mobile.de", "url": "https://suchen.mobile.de/fahrzeuge/search.html?dam=false&fr=2024%3A&isSearchRequest=true&ms=20100%3B%3B%3Bs%2Ft"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1759588052652-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1759588052658-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1759588052695-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1759588052702-blob"]}, {"id": 794, "cond": "new", "condLabel": "Primera Mano (0 km)", "name": "Lamborghini Revuelto (2024)", "year": "2024", "km": 0, "body": "Coupe", "dubaiAed": 1999995, "f1rstUrl": "https://f1rstmotors.com/cars/revuelto-purple", "verdict": "🔥 +100K € MARGEN", "vClass": "badge-gold", "euRange": "580.000 € – 699.000 € (España)", "euFast": 605000, "euMarket": 650000, "notes": ["V12 Híbrido 1.015 CV a estrenar (0 km). En AutoScout24 España unidades 0 km oscilan entre 600.000 € y 699.000 €.", "Gran arbitraje frente a los 1,999,995 AED (~502.599 €) de F1rst Motors."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/lamborghini/revuelto"}, {"label": "Mobile.de", "url": "https://suchen.mobile.de/fahrzeuge/search.html?dam=false&isSearchRequest=true&ms=14600%3B%3B%3Brevuelto"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795532066945-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795532066947-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795532066951-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795532066953-blob"]}, {"id": 602, "cond": "new", "condLabel": "Primera Mano (0 km)", "name": "Ferrari 12Cilindri (2025)", "year": "2025", "km": 0, "body": "Coupe", "dubaiAed": 1900000, "f1rstUrl": "https://f1rstmotors.com/cars/2025-ferrari-12cilindri-red", "verdict": "🔥 TOP FERRARI 0 KM", "vClass": "badge-top", "euRange": "530.000 € – 635.000 € (España)", "euFast": 560000, "euMarket": 600000, "notes": ["Ferrari 12Cilindri Coupé 2025 (0 km). En Marbella/Madrid/Barcelona cotiza entre 530.000 € y 635.000 €.", "Entrega inmediata sin lista de espera de 2 años en España."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/ferrari/12cilindri"}, {"label": "Mobile.de", "url": "https://suchen.mobile.de/fahrzeuge/search.html?dam=false&isSearchRequest=true&ms=8600%3B%3B%3B12cilindri"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1766488987380-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1766488987386-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1766488987435-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1766488987446-blob"]}, {"id": 773, "cond": "new", "condLabel": "Primera Mano (0 km)", "name": "Ferrari 12Cilindri Spider (2026)", "year": "2026", "km": 0, "body": "Convertible", "dubaiAed": 2699995, "f1rstUrl": "https://f1rstmotors.com/cars/12cilindri-green", "verdict": "🔥 SPIDER EXCLUSIVO", "vClass": "badge-top", "euRange": "730.000 € – 780.000 €+ (España)", "euFast": 755000, "euMarket": 775000, "notes": ["Ferrari 12Cilindri Spider 2026 (0 km). En España los Spider de entrega inmediata superan los 760.000 €.", "Ticket alto (~685k € puesto en España) con +70.000 € de margen neto."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/ferrari/12cilindri?body=2"}, {"label": "Mobile.de", "url": "https://suchen.mobile.de/fahrzeuge/search.html?dam=false&isSearchRequest=true&ms=8600%3B%3B%3B12cilindri+spider"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1793707560384-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1793707560385-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1793707560389-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1793707560393-blob"]}, {"id": 515, "cond": "new", "condLabel": "Primera Mano (0 km)", "name": "Lamborghini Huracán EVO Spyder (2024)", "year": "2024", "km": 0, "body": "Convertible", "dubaiAed": 1199999, "f1rstUrl": "https://f1rstmotors.com/cars/huracán-evo-spyder", "verdict": "✅ ALTA DEMANDA", "vClass": "badge-top", "euRange": "335.000 € – 385.000 € (España)", "euFast": 345000, "euMarket": 365000, "notes": ["Lamborghini Huracán EVO Spyder 2024 (0 km), último V10 atmosférico.", "Coste puesto en España ~308.060 € frente a 345.000 € – 385.000 € en España."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/lamborghini/huracan?fregfrom=2023&body=2"}, {"label": "Coches.net", "url": "https://www.coches.net/segunda-mano/?q=lamborghini%20huracan%20evo%20spyder"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1754060735772-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1754060735800-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1754060735921-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1754060735971-blob"]}, {"id": 791, "cond": "new", "condLabel": "Primera Mano (0 km)", "name": "Land-Rover Range Rover Sport SV (2026)", "year": "2026", "km": 0, "body": "SUV", "dubaiAed": 849995, "f1rstUrl": "https://f1rstmotors.com/cars/range-rover-", "verdict": "✅ TICKET MÁS BAJO", "vClass": "badge-top", "euRange": "245.000 € – 275.000 € (España)", "euFast": 248000, "euMarket": 265000, "notes": ["Range Rover Sport SV 2026 (0 km, V8 635 CV). El ticket de entrada más accesible de la selección 0 km (~220k €).", "Excelente liquidez en Madrid, Marbella y Barcelona."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/land-rover/range-rover-sport?q=SV&fregfrom=2025"}, {"label": "Coches.net", "url": "https://www.coches.net/segunda-mano/?q=range%20rover%20sport%20sv"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795177078874-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795177078876-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795177078880-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1795177078883-blob"]}, {"id": 612, "cond": "used", "condLabel": "Segunda Mano", "name": "Porsche 911 S/T (2024)", "year": "2024", "km": 3265, "body": "Coupe", "dubaiAed": 1599995, "f1rstUrl": "https://f1rstmotors.com/cars/911-st-black-black", "verdict": "🏆 #1 SEGUNDA MANO", "vClass": "badge-gold", "euRange": "540.000 € – 610.000 € (España/UE)", "euFast": 545000, "euMarket": 575000, "notes": ["Porsche 911 S/T 2024 con solo 3.265 km. A 1,599,995 AED (~402.079 €) está 140.000 €+ por debajo del mercado español.", "Uno de los mejores arbitrajes de todo Dubái hoy."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/porsche/911?q=S%2FT&fregfrom=2024"}, {"label": "Mobile.de", "url": "https://suchen.mobile.de/fahrzeuge/search.html?dam=false&fr=2024%3A&isSearchRequest=true&ms=20100%3B%3B%3Bs%2Ft"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1767424888421-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1767424888426-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1767424888465-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1767435037760-blob"]}, {"id": 763, "cond": "used", "condLabel": "Segunda Mano", "name": "Ferrari 296 GTS (2025)", "year": "2025", "km": 2387, "body": "Convertible", "dubaiAed": 1249995, "f1rstUrl": "https://f1rstmotors.com/cars/296-gts", "verdict": "🔥 +54K € MARGEN", "vClass": "badge-top", "euRange": "360.000 € – 420.000 € (España)", "euFast": 375000, "euMarket": 395000, "notes": ["Ferrari 296 GTS 2025 (2.387 km, 830 CV, Etiqueta ECO en España).", "En Coches.net / AutoScout24 España unidades 2024–2025 con <5.000 km rondan 375.000 € – 420.000 €."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/ferrari/296-gts?fregfrom=2024"}, {"label": "Coches.net", "url": "https://www.coches.net/segunda-mano/?q=ferrari%20296%20gts"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1792680318128-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1792680318129-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1792680318132-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1792680318135-blob"]}, {"id": 684, "cond": "used", "condLabel": "Segunda Mano", "name": "Ferrari 296 GTS (2024)", "year": "2024", "km": 5300, "body": "Convertible", "dubaiAed": 1199995, "f1rstUrl": "https://f1rstmotors.com/cars/ferrari-296-gts", "verdict": "🔥 +47K € MARGEN", "vClass": "badge-top", "euRange": "340.000 € – 400.000 € (España)", "euFast": 355000, "euMarket": 375000, "notes": ["Ferrari 296 GTS 2024 (5.300 km). Coste puesto en España ~308.059 €.", "Gran demanda en Madrid y Barcelona por llevar Etiqueta ECO."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/ferrari/296-gts?fregfrom=2024"}, {"label": "Coches.net", "url": "https://www.coches.net/segunda-mano/?q=ferrari%20296%20gts"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1782291083171-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1782291083172-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1782291083177-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1782291083180-blob"]}, {"id": 673, "cond": "used", "condLabel": "Segunda Mano", "name": "Lamborghini Urus S (2023)", "year": "2023", "km": 6800, "body": "SUV", "dubaiAed": 999995, "f1rstUrl": "https://f1rstmotors.com/cars/urus-s-green-black", "verdict": "✅ ALTA LIQUIDEZ", "vClass": "badge-top", "euRange": "270.000 € – 310.000 € (Media 299.900 €)", "euFast": 295000, "euMarket": 305000, "notes": ["Lamborghini Urus S 2023 (6.800 km, 666 CV). Media real en España: 299.900 €.", "El SUV superdeportivo más fácil de vender en España; coste puesto ~257.799 €."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/lamborghini/urus?fregfrom=2023&fregto=2023"}, {"label": "Coches.net", "url": "https://www.coches.net/segunda-mano/?q=lamborghini%20urus%20s%202023"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1778756171913-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1778756171917-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1778756171926-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1778756171931-blob"]}, {"id": 754, "cond": "used", "condLabel": "Segunda Mano", "name": "Porsche 911 GT3 RS Weissach (2025)", "year": "2025", "km": 580, "body": "Coupe", "dubaiAed": 1449995, "f1rstUrl": "https://f1rstmotors.com/cars/porsche", "verdict": "✅ WEISSACH 580 KM", "vClass": "badge-top", "euRange": "380.000 € – 420.000 € (España)", "euFast": 405000, "euMarket": 415000, "notes": ["Porsche 911 GT3 RS 2025 con Paquete Weissach y apenas 580 km.", "En España/UE unidades 2025 Weissach con <1.000 km superan los 400.000 € – 420.000 €."], "sources": [{"label": "AutoScout24 ES", "url": "https://www.autoscout24.es/lst/porsche/911?q=GT3+RS+Weissach&fregfrom=2024"}, {"label": "Coches.net", "url": "https://www.coches.net/segunda-mano/?q=porsche%20911%20gt3%20rs"}], "photos": ["https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1791899243140-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1791899243141-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1791899243145-blob", "https://f1rst-motors.s3.me-central-1.amazonaws.com/cars/1791899243148-blob"]}];
+    let activeFilter = 'all';
+    const state = CARS.map(c => ({ ...c, customAed: c.dubaiAed, customSell: c.euFast, imgIdx: 0 }));
+
+    const fmtEur = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const fmtAed = n => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n) + ' AED';
+    const fmtKm = n => n === 0 ? '0 km (Nuevo)' : new Intl.NumberFormat('es-ES').format(n) + ' km';
+
+    function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    function stepGal(idx, d) {
+      const c = state[idx];
+      c.imgIdx = (c.imgIdx + d + c.photos.length) % c.photos.length;
+      const img = document.getElementById(`img-${idx}`);
+      const lbl = document.getElementById(`lbl-${idx}`);
+      if (img) { img.src = c.photos[c.imgIdx]; img.onclick = () => openLightbox(c.photos[c.imgIdx]); }
+      if (lbl) lbl.textContent = `Foto ${c.imgIdx + 1} / ${c.photos.length}`;
+    }
+
+    function renderAll() {
+      const fx = parseFloat(document.getElementById('fxRate').value) || 0.2513;
+      const logi = parseFloat(document.getElementById('logisticsCost').value) || 6500;
+      const grid = document.getElementById('carsGrid');
+      const tbody = document.getElementById('summaryTableBody');
+      grid.innerHTML = ''; tbody.innerHTML = '';
+
+      let bestRoi = { val: -Infinity, name: '' }, bestProfit = { val: -Infinity, name: '' }, total = 0, cnt = 0;
+
+      state.forEach((car, idx) => {
+        if (activeFilter !== 'all' && car.cond !== activeFilter) return;
+        cnt++;
+        const buyEur = car.customAed * fx;
+        const totalCost = buyEur + logi;
+        const profit = car.customSell - totalCost;
+        const roi = totalCost > 0 ? (profit / totalCost) * 100 : 0;
+        total += profit;
+        if (roi > bestRoi.val) bestRoi = { val: roi, name: car.name };
+        if (profit > bestProfit.val) bestProfit = { val: profit, name: car.name };
+
+        const pClass = profit >= 30000 ? 'profit-pos' : (profit >= 10000 ? 'profit-mid' : 'profit-neg');
+        const tClass = profit >= 30000 ? 'pos-text' : 'warn-text';
+        const src = car.photos[car.imgIdx] || '';
+
+        const card = document.createElement('article');
+        card.className = 'car-card';
+        card.innerHTML = `
+          <div class="car-media">
+            <img id="img-${idx}" src="${src}" alt="${car.name}" loading="lazy" onclick="openLightbox('${src}')" />
+            <span class="verdict-badge ${car.vClass}">${car.verdict}</span>
+            <span id="lbl-${idx}" class="angle-pill">Foto ${car.imgIdx + 1} / ${car.photos.length}</span>
+            <span class="cond-pill">${car.condLabel} • ${fmtKm(car.km)}</span>
+            <button class="gal-nav gal-prev" type="button" onclick="stepGal(${idx}, -1)">‹</button>
+            <button class="gal-nav gal-next" type="button" onclick="stepGal(${idx}, 1)">›</button>
+          </div>
+          <div class="car-body">
+            <div>
+              <h3 class="car-title">${car.name}</h3>
+              <div class="car-subtitle">${car.body} • <a href="${car.f1rstUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Ver anuncio en F1rst Motors ↗</a></div>
+            </div>
+            <div class="sim-row">
+              <div class="sim-field"><label>F1rst Motors (AED)</label><input type="number" step="10000" value="${car.customAed}" data-idx="${idx}" data-f="buy" /></div>
+              <div class="sim-field"><label>Venta UE/ES (€)</label><input type="number" step="5000" value="${car.customSell}" data-idx="${idx}" data-f="sell" /></div>
+            </div>
+            <div class="breakdown">
+              <div class="b-row"><span>Compra Dubái en Euros</span><strong>${fmtEur(buyEur)}</strong></div>
+              <div class="b-row"><span>Logística hasta España</span><strong>+ ${fmtEur(logi)}</strong></div>
+              <div class="b-divider"></div>
+              <div class="b-row"><span>Coste Total Puesto en UE/ES</span><strong>${fmtEur(totalCost)}</strong></div>
+            </div>
+            <div class="profit-box ${pClass}">
+              <div><div class="profit-label">Margen Neto Estimado</div><div class="profit-amount">${profit >= 0 ? '+' : ''}${fmtEur(profit)}</div></div>
+              <div class="profit-roi">${roi >= 0 ? '+' : ''}${roi.toFixed(1)}% ROI</div>
+            </div>
+            <details>
+              <summary>🇪🇸 Fuentes UE / España: ${car.euRange}</summary>
+              <div class="details-content">
+                <ul>${car.notes.map(n => `<li>${n}</li>`).join('')}</ul>
+                <div class="src-links">
+                  ${car.sources.map(s => `<a class="src-link" href="${s.url}" target="_blank" rel="noopener">🔗 ${s.label}</a>`).join('')}
+                </div>
+              </div>
+            </details>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${car.name}</strong></td>
+          <td style="font-size:0.8rem;color:var(--ink-muted);">${car.condLabel}</td>
+          <td class="num">${fmtAed(car.customAed)}</td>
+          <td class="num">${fmtEur(totalCost)}</td>
+          <td class="num"><strong>${fmtEur(car.customSell)}</strong></td>
+          <td class="num ${tClass}">${profit >= 0 ? '+' : ''}${fmtEur(profit)}</td>
+          <td class="num ${tClass}">${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('kpiBestProfit').textContent = `+${fmtEur(bestProfit.val)}`;
+      document.getElementById('kpiBestProfitSub').textContent = bestProfit.name;
+      document.getElementById('kpiBestRoi').textContent = `+${bestRoi.val.toFixed(1)}%`;
+      document.getElementById('kpiBestRoiSub').textContent = bestRoi.name;
+      document.getElementById('kpiTotalProfit').textContent = `+${fmtEur(total)}`;
+      document.getElementById('kpiCountSub').textContent = `Suma neta de ${cnt} deportivos`;
+
+      grid.querySelectorAll('input[data-idx]').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          const v = parseFloat(e.target.value) || 0;
+          if (e.target.dataset.f === 'buy') state[i].customAed = v;
+          if (e.target.dataset.f === 'sell') state[i].customSell = v;
+          renderAll();
+        });
+      });
+    }
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+    document.getElementById('fxRate').addEventListener('input', renderAll);
+    document.getElementById('logisticsCost').addEventListener('input', renderAll);
+    document.getElementById('modeFast').addEventListener('click', () => {
+      document.getElementById('modeFast').classList.add('active');
+      document.getElementById('modeMarket').classList.remove('active');
+      state.forEach((c, i) => c.customSell = CARS[i].euFast);
+      renderAll();
+    });
+    document.getElementById('modeMarket').addEventListener('click', () => {
+      document.getElementById('modeMarket').classList.add('active');
+      document.getElementById('modeFast').classList.remove('active');
+      state.forEach((c, i) => c.customSell = CARS[i].euMarket);
+      renderAll();
+    });
+
+    const drawer = document.getElementById('drawer'), backdrop = document.getElementById('drawerBackdrop');
+    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+    document.getElementById('menuOpenBtn').addEventListener('click', openDrawer);
+    document.getElementById('menuCloseBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', () => {
+      const r = document.documentElement, isD = r.getAttribute('data-theme') === 'dark';
+      r.setAttribute('data-theme', isD ? 'light' : 'dark');
+      themeBtn.textContent = isD ? '🌙 Cambiar a Modo Oscuro' : '☀️ Cambiar a Modo Claro';
+    });
+    renderAll();
+  </script>
+  <script>
+    window.SPY_SITE_ID = "f1rst-motors-deportivos-ue";
+    window.SPY_SITE_NAME = "Coches Deportivos Primera y Segunda Mano";
+    window.SPY_SITE_CATEGORY = "investors";
+  </script>
+  <script src="spy-tracker.js"></script>
+</body>
+</html>
